@@ -115,16 +115,23 @@ public class AlarmFragment extends Fragment {
     }
 
     private void showAddAlarmDialog() {
-        String[] times = {"07:00", "08:00", "09:00", "12:00", "18:00", "22:00"};
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        int currentHour = now.get(java.util.Calendar.HOUR_OF_DAY);
+        int currentMinute = now.get(java.util.Calendar.MINUTE);
 
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Add Alarm")
-                .setItems(times, (dialog, which) -> {
-                    String selectedTime = times[which];
+        android.app.TimePickerDialog timePickerDialog = new android.app.TimePickerDialog(
+                requireContext(),
+                (view, hourOfDay, minute) -> {
+                    String selectedTime = String.format(java.util.Locale.getDefault(),
+                            "%02d:%02d", hourOfDay, minute);
                     showDaySelectionDialog(selectedTime);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+                },
+                currentHour,
+                currentMinute,
+                false
+        );
+        timePickerDialog.setTitle("Select Alarm Time");
+        timePickerDialog.show();
     }
 
     private void showDaySelectionDialog(String time) {

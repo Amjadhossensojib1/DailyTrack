@@ -69,9 +69,6 @@ public class Alarmitem {
     public void setId(long id) {
         this.id = id;
     }
-
-    // AlarmManager / PendingIntent এর জন্য unique int request code।
-    // id (timestamp) এর উপর ও নিচের 32 বিট XOR করে কোলিশন কমানো হলো।
     public int getRequestCode() {
         return (int) (id ^ (id >>> 32));
     }

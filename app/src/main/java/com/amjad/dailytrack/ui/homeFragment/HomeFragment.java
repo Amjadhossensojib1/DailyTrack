@@ -57,10 +57,26 @@ public class HomeFragment extends Fragment {
         dot3 = view.findViewById(R.id.dot3);
         dot4 = view.findViewById(R.id.dot4);
 
-        slideTexts.add("🌟 Believe in yourself!");
-        slideTexts.add("💪 Every day is a new opportunity.");
-        slideTexts.add("🔥 Push yourself every day.");
-        slideTexts.add("🚀 Dream big. Start small. Act now!");
+        slideTexts.add("🌟 Believe in yourself and all that you are. You are stronger than you think.");
+        slideTexts.add("💪 Success doesn't come from what you do occasionally, it comes from what you do consistently.");
+        slideTexts.add("🔥 Push yourself because no one else is going to do it for you.");
+        slideTexts.add("🚀 Dream big, work hard, stay focused, and surround yourself with good people.");
+        slideTexts.add("🎯 Your future is created by what you do today, not tomorrow.");
+        slideTexts.add("🌈 Difficult roads often lead to beautiful destinations.");
+        slideTexts.add("🏆 Great things never come from comfort zones.");
+        slideTexts.add("⭐ Don't stop when you're tired. Stop when you're done.");
+        slideTexts.add("🌱 Small progress is still progress. Keep moving forward.");
+        slideTexts.add("💎 Every expert was once a beginner. Keep learning and growing.");
+        slideTexts.add("⚡ Success is the sum of small efforts repeated day after day.");
+        slideTexts.add("🌞 Wake up with determination and go to bed with satisfaction.");
+        slideTexts.add("🎖️ Hard work beats talent when talent doesn't work hard.");
+        slideTexts.add("🚴 Keep going. Everything you need will come to you at the right time.");
+        slideTexts.add("🦅 Challenges are what make life interesting, overcoming them makes life meaningful.");
+        slideTexts.add("🏅 Believe you can and you're halfway there.");
+        slideTexts.add("🌠 Never give up. Great things take time.");
+        slideTexts.add("🔥 The pain you feel today will be the strength you feel tomorrow.");
+        slideTexts.add("🚀 Focus on your goal, not on the obstacles.");
+        slideTexts.add("💪 Be stronger than your excuses.");
 
         NoteGroup g1 = new NoteGroup("Shopping", "");
         g1.items.add(new CheckItem("Eggs", false));
@@ -115,7 +131,7 @@ public class HomeFragment extends Fragment {
                 currentIndex = (currentIndex + 1) % slideTexts.size();
                 textSwitcher.setText(slideTexts.get(currentIndex));
                 updateDots();
-                handler.postDelayed(this, 4000);
+                handler.postDelayed(this, 5000);
             }
         };
         handler.postDelayed(runnable, 4000);

@@ -1,20 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#F4F6F9"
     tools:context=".ui.timeFragment.TimerFragment">
 
-    <TextView
+    <FrameLayout
+        android:id="@+id/ringContainer"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/controlGroup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.amjad.dailytrack.ui.timeFragment.CircularTimerView
+            android:id="@+id/circularTimer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="47:00"
+            android:textColor="#5B6472"
+            android:textSize="34sp"
+            android:fontFamily="sans-serif-light" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/pickerGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/controlGroup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <NumberPicker
+            android:id="@+id/pickerHour"
+            android:layout_width="70dp"
+            android:layout_height="150dp" />
+        <NumberPicker
+            android:id="@+id/pickerMinute"
+            android:layout_width="70dp"
+            android:layout_height="150dp" />
+        <NumberPicker
+            android:id="@+id/pickerSecond"
+            android:layout_width="70dp"
+            android:layout_height="150dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/controlGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="This is Timer Fragment"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Reset"
+            android:textColor="#5B6472"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/button_color2" />
+
+        <Button
+            android:id="@+id/btnStartPause"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Resume"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/button_color1" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -43,11 +43,9 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
         holder.tvTitle.setText(group.title);
         holder.tvCount.setText(checked + "/" + total);
 
-        // Progress
         int progress = total > 0 ? (checked * 100 / total) : 0;
         holder.progressBar.setProgress(progress);
 
-        // Tag
         if (group.tag != null && !group.tag.isEmpty()) {
             holder.tvTag.setVisibility(View.VISIBLE);
             holder.tvTag.setText(group.tag);
@@ -55,27 +53,22 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
             holder.tvTag.setVisibility(View.GONE);
         }
 
-        // Expanded or collapsed state
         boolean isExpanded = group.isExpanded;
 
-        // Toggle expand/collapse
         holder.btnExpand.setOnClickListener(v -> {
             group.isExpanded = !group.isExpanded;
             notifyItemChanged(position);
         });
 
-        // Delete button
         holder.btnDelete.setOnClickListener(v -> {
             groups.remove(position);
             notifyItemRemoved(position);
             notifyItemRangeChanged(position, groups.size());
         });
 
-        // Show items
         holder.llItems.removeAllViews();
 
         if (isExpanded) {
-            // Show ALL items
             holder.btnExpand.setImageResource(android.R.drawable.arrow_up_float);
             for (int i = 0; i < total; i++) {
                 addCheckItem(holder.llItems, group, i, position);
@@ -109,7 +102,6 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
         checkBox.setChecked(item.isChecked);
         tvText.setText(item.text);
 
-        // Strike through if checked
         if (item.isChecked) {
             tvText.setPaintFlags(tvText.getPaintFlags() |
                     android.graphics.Paint.STRIKE_THRU_TEXT_FLAG);

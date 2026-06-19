@@ -17,7 +17,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.amjad.dailytrack.R;
 import com.amjad.dailytrack.model.Alarmitem;
 
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
 
 public class AlarmAdapter extends RecyclerView.Adapter<AlarmAdapter.AlarmViewHolder> {
 
@@ -54,7 +56,7 @@ public class AlarmAdapter extends RecyclerView.Adapter<AlarmAdapter.AlarmViewHol
     public void onBindViewHolder(@NonNull AlarmViewHolder holder, int position) {
         Alarmitem alarm = items.get(position);
 
-        holder.tvTime.setText(alarm.getTime());
+        holder.tvTime.setText(formatTo12Hour(alarm.getTime()));
         holder.tvTime.setAlpha(alarm.isEnabled() ? 1.0f : 0.4f);
 
         if (alarm.isRepeating()) {
@@ -130,5 +132,15 @@ public class AlarmAdapter extends RecyclerView.Adapter<AlarmAdapter.AlarmViewHol
             }
         }
         return span;
+    }
+
+    private String formatTo12Hour(String time24) {
+        try {
+            SimpleDateFormat input = new SimpleDateFormat("HH:mm", Locale.getDefault());
+            SimpleDateFormat output = new SimpleDateFormat("h:mm a", Locale.getDefault());
+            return output.format(input.parse(time24));
+        } catch (Exception e) {
+            return time24;
+        }
     }
 }
