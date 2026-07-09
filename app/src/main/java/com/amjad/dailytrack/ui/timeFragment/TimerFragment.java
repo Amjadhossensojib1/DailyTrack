@@ -67,7 +67,6 @@ public class TimerFragment extends Fragment {
 
         return view;
     }
-
     private void setupPickers() {
         pickerHour.setMinValue(0);
         pickerHour.setMaxValue(23);
@@ -80,7 +79,6 @@ public class TimerFragment extends Fragment {
         pickerSecond.setMaxValue(59);
         pickerSecond.setValue(24);
     }
-
     private void onStartPauseClicked() {
         if (!isRunning) {
             if (!isPaused) {
@@ -97,7 +95,6 @@ public class TimerFragment extends Fragment {
             pauseCountdown();
         }
     }
-
     private void startCountdown(long millis) {
         isRunning = true;
         isPaused = false;
@@ -114,7 +111,6 @@ public class TimerFragment extends Fragment {
                     circularTimer.setProgress((float) millisUntilFinished / totalMillis);
                 }
             }
-
             @Override
             public void onFinish() {
                 remainingMillis = 0;
@@ -127,14 +123,12 @@ public class TimerFragment extends Fragment {
         };
         countDownTimer.start();
     }
-
     private void pauseCountdown() {
         if (countDownTimer != null) countDownTimer.cancel();
         isRunning = false;
         isPaused = true;
         btnStartPause.setText("Resume");
     }
-
     private void resetTimer() {
         if (countDownTimer != null) countDownTimer.cancel();
         isRunning = false;
@@ -147,7 +141,6 @@ public class TimerFragment extends Fragment {
         tvCountdown.setText("00:00:00");
         circularTimer.setProgress(1f);
     }
-
     private void updateCountdownText(long millis) {
         int totalSeconds = (int) (millis / 1000);
         int h = totalSeconds / 3600;
@@ -155,7 +148,6 @@ public class TimerFragment extends Fragment {
         int s = totalSeconds % 60;
         tvCountdown.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", h, m, s));
     }
-
     @Override
     public void onDestroyView() {
         super.onDestroyView();

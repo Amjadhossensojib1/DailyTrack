@@ -18,6 +18,7 @@ import com.amjad.dailytrack.R;
 import com.amjad.dailytrack.model.Alarmitem;
 import com.amjad.dailytrack.utils.AlarmAdapter;
 import com.amjad.dailytrack.utils.AlarmScheduler;
+import com.amjad.dailytrack.utils.AlarmStorage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ public class AlarmFragment extends Fragment {
         ImageButton btnAdd = view.findViewById(R.id.btnAdd);
         ImageButton btnMenu = view.findViewById(R.id.btnMenu);
 
-        seedAlarms();
+        loadAlarmsFromStorage();
 
         alarmAdapter = new AlarmAdapter(requireContext(), alarmList,
                 new AlarmAdapter.AlarmListener() {
@@ -60,9 +61,10 @@ public class AlarmFragment extends Fragment {
                             String time = item.getTime();
                             String msg = time + " alarm " + (isEnabled ? "enabled" : "disabled");
                             Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
+
+                            saveAlarms();
                         }
                     }
-
                     @Override
                     public void onAlarmLongPress(int position) {
                         if (position >= 0 && position < alarmList.size()) {
@@ -77,6 +79,7 @@ public class AlarmFragment extends Fragment {
                                         alarmAdapter.notifyItemRangeChanged(position, alarmList.size());
                                         Toast.makeText(requireContext(),
                                                 "Alarm deleted", Toast.LENGTH_SHORT).show();
+                                        saveAlarms();
                                     })
                                     .setNegativeButton("Cancel", null)
                                     .show();
@@ -95,16 +98,30 @@ public class AlarmFragment extends Fragment {
         return view;
     }
 
-    private void seedAlarms() {
-        alarmList.clear();
-        addSeedItem(new Alarmitem("05:30", "Wed, 26 Jun", false));
-        addSeedItem(new Alarmitem("06:00",
-                new boolean[]{true, true, true, true, true, false, false}, true));
-        addSeedItem(new Alarmitem("11:40",
-                new boolean[]{true, true, true, true, true, true, true}, true));
-        addSeedItem(new Alarmitem("14:00", "Thu, 27 Jun", true));
-        addSeedItem(new Alarmitem("21:30",
-                new boolean[]{false, true, false, true, false, true, false}, false));
+    private void loadAlarmsFromStorage() {
+        alarmList = AlarmStorage.loadAlarms(requireContext());
+
+        if (alarmList.isEmpty()) {
+            addSeedItem(new Alarmitem("05:30", "Wed, 26 Jun", false));
+            addSeedItem(new Alarmitem("06:00",
+                    new boolean[]{true, true, true, true, true, false, false}, true));
+            addSeedItem(new Alarmitem("11:40",
+                    new boolean[]{true, true, true, true, true, true, true}, true));
+            addSeedItem(new Alarmitem("14:00", "Thu, 27 Jun", true));
+            addSeedItem(new Alarmitem("21:30",
+                    new boolean[]{false, true, false, true, false, true, false}, false));
+            saveAlarms();
+        } else {
+            for (Alarmitem item : alarmList) {
+                if (item.isEnabled()) {
+                    AlarmScheduler.schedule(requireContext(), item, item.getRequestCode());
+                }
+            }
+        }
+    }
+
+    private void saveAlarms() {
+        AlarmStorage.saveAlarms(requireContext(), alarmList);
     }
 
     private void addSeedItem(Alarmitem item) {
@@ -172,6 +189,8 @@ public class AlarmFragment extends Fragment {
 
                     Toast.makeText(requireContext(),
                             "Alarm added for " + time, Toast.LENGTH_SHORT).show();
+
+                    saveAlarms();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();

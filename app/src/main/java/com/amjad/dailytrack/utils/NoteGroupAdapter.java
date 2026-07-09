@@ -21,9 +21,11 @@ import java.util.ArrayList;
 public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.GroupViewHolder> {
 
     private ArrayList<NoteGroup> groups;
+    private Runnable onDataChanged;
 
-    public NoteGroupAdapter(ArrayList<NoteGroup> groups) {
+    public NoteGroupAdapter(ArrayList<NoteGroup> groups, Runnable onDataChanged) {
         this.groups = groups;
+        this.onDataChanged = onDataChanged;
     }
 
     @NonNull
@@ -64,6 +66,7 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
             groups.remove(position);
             notifyItemRemoved(position);
             notifyItemRangeChanged(position, groups.size());
+            saveChanges();
         });
 
         holder.llItems.removeAllViews();
@@ -74,7 +77,6 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
                 addCheckItem(holder.llItems, group, i, position);
             }
         } else {
-            // Show only 2 items + "more" text
             holder.btnExpand.setImageResource(android.R.drawable.arrow_down_float);
             int showCount = Math.min(2, total);
             for (int i = 0; i < showCount; i++) {
@@ -115,9 +117,16 @@ public class NoteGroupAdapter extends RecyclerView.Adapter<NoteGroupAdapter.Grou
         checkBox.setOnCheckedChangeListener((btn, isChecked) -> {
             group.items.get(index).isChecked = isChecked;
             notifyItemChanged(groupPosition);
+            saveChanges();
         });
 
         container.addView(itemView);
+    }
+
+    private void saveChanges() {
+        if (onDataChanged != null) {
+            onDataChanged.run();
+        }
     }
 
     @Override

@@ -24,6 +24,7 @@ import com.amjad.dailytrack.R;
 import com.amjad.dailytrack.model.CheckItem;
 import com.amjad.dailytrack.model.NoteGroup;
 import com.amjad.dailytrack.utils.NoteGroupAdapter;
+import com.amjad.dailytrack.utils.NoteStorage;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -78,30 +79,40 @@ public class HomeFragment extends Fragment {
         slideTexts.add("🚀 Focus on your goal, not on the obstacles.");
         slideTexts.add("💪 Be stronger than your excuses.");
 
-        NoteGroup g1 = new NoteGroup("Shopping", "");
-        g1.items.add(new CheckItem("Eggs", false));
-        g1.items.add(new CheckItem("Milk", false));
-        g1.items.add(new CheckItem("Bread", true));
-        g1.items.add(new CheckItem("Butter", false));
-        groupList.add(g1);
-
-        NoteGroup g2 = new NoteGroup("Things for Gym", "Personal");
-        g2.items.add(new CheckItem("New running shoes", true));
-        g2.items.add(new CheckItem("Buy new treadmill", false));
-        groupList.add(g2);
-
-        NoteGroup g3 = new NoteGroup("Projects @ Work", "Work");
-        g3.items.add(new CheckItem("Submit final review for Sprint-1", true));
-        g3.items.add(new CheckItem("Discuss improvement to Product #2", true));
-        g3.items.add(new CheckItem("Upgrade mouse at work", false));
-        g3.items.add(new CheckItem("Team meeting notes", false));
-        groupList.add(g3);
+        loadGroupsFromStorage();
 
         setupTextSwitcher(view);
         setupRecyclerView(view);
         setupAddButton(view);
 
         return view;
+    }
+
+    private void loadGroupsFromStorage() {
+        groupList = NoteStorage.loadGroups(getContext());
+
+        if (groupList.isEmpty()) {
+            NoteGroup g1 = new NoteGroup("Shopping", "");
+            g1.items.add(new CheckItem("Eggs", false));
+            g1.items.add(new CheckItem("Milk", false));
+            g1.items.add(new CheckItem("Bread", true));
+            g1.items.add(new CheckItem("Butter", false));
+            groupList.add(g1);
+
+            NoteGroup g2 = new NoteGroup("Things for Gym", "Personal");
+            g2.items.add(new CheckItem("New running shoes", true));
+            g2.items.add(new CheckItem("Buy new treadmill", false));
+            groupList.add(g2);
+
+            NoteGroup g3 = new NoteGroup("Projects @ Work", "Work");
+            g3.items.add(new CheckItem("Submit final review for Sprint-1", true));
+            g3.items.add(new CheckItem("Discuss improvement to Product #2", true));
+            g3.items.add(new CheckItem("Upgrade mouse at work", false));
+            g3.items.add(new CheckItem("Team meeting notes", false));
+            groupList.add(g3);
+
+            NoteStorage.saveGroups(getContext(), groupList);
+        }
     }
 
     private void setupTextSwitcher(View view) {
@@ -140,8 +151,12 @@ public class HomeFragment extends Fragment {
     private void setupRecyclerView(View view) {
         RecyclerView rv = view.findViewById(R.id.rv_notes);
         rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        groupAdapter = new NoteGroupAdapter(groupList);
+        groupAdapter = new NoteGroupAdapter(groupList, this::saveGroups);
         rv.setAdapter(groupAdapter);
+    }
+
+    private void saveGroups() {
+        NoteStorage.saveGroups(getContext(), groupList);
     }
 
     private void setupAddButton(View view) {
@@ -188,8 +203,9 @@ public class HomeFragment extends Fragment {
                 groupList.add(0, group);
                 groupAdapter.notifyItemInserted(0);
 
-                // Also add title to slide
                 slideTexts.add("📝 " + title);
+
+                saveGroups();
             }
         });
 

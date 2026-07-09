@@ -22,17 +22,14 @@ public class CircularTimerView extends View {
         super(context);
         init();
     }
-
     public CircularTimerView(Context context, AttributeSet attrs) {
         super(context, attrs);
         init();
     }
-
     public CircularTimerView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init();
     }
-
     private void init() {
 
         setLayerType(LAYER_TYPE_SOFTWARE, null);
@@ -60,16 +57,13 @@ public class CircularTimerView extends View {
                 8f,
                 0x22000000
         );
-
         centerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         centerPaint.setColor(Color.parseColor("#F8F8FA"));
     }
-
     public void setProgress(float progress) {
         this.progress = Math.max(0f, Math.min(1f, progress));
         invalidate();
     }
-
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
@@ -95,7 +89,6 @@ public class CircularTimerView extends View {
             tickPaint.setStrokeWidth(
                     major ? 3f : 1.4f
             );
-
             canvas.drawLine(
                     cx + (float) Math.cos(angle) * start,
                     cy + (float) Math.sin(angle) * start,
@@ -104,7 +97,6 @@ public class CircularTimerView extends View {
                     tickPaint
             );
         }
-
         float ringRadius = outerRadius - 38f;
 
         canvas.drawCircle(
@@ -120,7 +112,6 @@ public class CircularTimerView extends View {
                 cx + ringRadius,
                 cy + ringRadius
         );
-
         canvas.drawArc(
                 rect,
                 -90,
@@ -128,14 +119,12 @@ public class CircularTimerView extends View {
                 false,
                 progressPaint
         );
-
         canvas.drawCircle(
                 cx,
                 cy,
                 ringRadius - 24f,
                 centerShadowPaint
         );
-
         canvas.drawCircle(
                 cx,
                 cy,

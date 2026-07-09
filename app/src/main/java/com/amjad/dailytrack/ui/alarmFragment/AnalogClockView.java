@@ -121,7 +121,7 @@ public class AnalogClockView extends View {
 
         for (int i = 0; i < 12; i++) {
             double angle = Math.toRadians(i * 30 - 90);
-            boolean isMainMark = (i % 3 == 0); // 0=12, 3=3, 6=6, 9=9
+            boolean isMainMark = (i % 3 == 0);
 
             if (isMainMark) {
                 int labelIndex = i / 3;

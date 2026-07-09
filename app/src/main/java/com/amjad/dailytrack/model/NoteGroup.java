@@ -5,13 +5,15 @@ import java.util.ArrayList;
 public class NoteGroup {
     public String title;
     public String tag;
+    public ArrayList<CheckItem> items = new ArrayList<>();
     public boolean isExpanded = false;
-    public ArrayList<CheckItem> items;
+
+    public NoteGroup() {
+    }
 
     public NoteGroup(String title, String tag) {
         this.title = title;
         this.tag = tag;
-        this.items = new ArrayList<>();
     }
 
     public int getCheckedCount() {

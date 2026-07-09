@@ -107,7 +107,6 @@ public class AlarmAdapter extends RecyclerView.Adapter<AlarmAdapter.AlarmViewHol
     public long getItemId(int position) {
         return position;
     }
-
     static class AlarmViewHolder extends RecyclerView.ViewHolder {
         TextView tvTime, tvDays;
         Switch switchAlarm;

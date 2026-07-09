@@ -10,6 +10,9 @@ public class Alarmitem {
     private boolean enabled;
     private long id;
 
+    public Alarmitem() {
+    }
+
     public Alarmitem(String time, String dateLabel, boolean enabled) {
         this.time = time;
         this.dateLabel = dateLabel;
@@ -69,6 +72,7 @@ public class Alarmitem {
     public void setId(long id) {
         this.id = id;
     }
+
     public int getRequestCode() {
         return (int) (id ^ (id >>> 32));
     }
