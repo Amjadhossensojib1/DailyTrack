@@ -11,6 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -67,29 +69,74 @@ public class AlarmFragment extends Fragment {
                     }
                     @Override
                     public void onAlarmLongPress(int position) {
-                        if (position >= 0 && position < alarmList.size()) {
-                            Alarmitem item = alarmList.get(position);
-                            new AlertDialog.Builder(requireContext())
-                                    .setTitle("Delete alarm")
-                                    .setMessage("Delete " + item.getTime() + "?")
-                                    .setPositiveButton("Delete", (d, w) -> {
-                                        AlarmScheduler.cancel(requireContext(), item.getRequestCode());
-                                        alarmList.remove(position);
-                                        alarmAdapter.notifyItemRemoved(position);
-                                        alarmAdapter.notifyItemRangeChanged(position, alarmList.size());
-                                        Toast.makeText(requireContext(),
-                                                "Alarm deleted", Toast.LENGTH_SHORT).show();
-                                        saveAlarms();
-                                    })
-                                    .setNegativeButton("Cancel", null)
-                                    .show();
-                        }
+                        confirmAndDelete(position);
                     }
                 });
 
         rvAlarm.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvAlarm.setAdapter(alarmAdapter);
-        rvAlarm.setItemAnimator(new androidx.recyclerview.widget.DefaultItemAnimator());
+
+        DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
+
+        itemAnimator.setSupportsChangeAnimations(false);
+        rvAlarm.setItemAnimator(itemAnimator);
+
+        ItemTouchHelper.SimpleCallback swipeCallback = new ItemTouchHelper.SimpleCallback(
+                0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+            @Override
+            public boolean onMove(@NonNull RecyclerView recyclerView,
+                                  @NonNull RecyclerView.ViewHolder viewHolder,
+                                  @NonNull RecyclerView.ViewHolder target) {
+                return false;
+            }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                int position = viewHolder.getAdapterPosition();
+                if (position == RecyclerView.NO_POSITION) return;
+
+                deleteAlarm(position);
+            }
+
+            @Override
+            public void onChildDraw(@NonNull android.graphics.Canvas c,
+                                    @NonNull RecyclerView recyclerView,
+                                    @NonNull RecyclerView.ViewHolder viewHolder,
+                                    float dX, float dY, int actionState,
+                                    boolean isCurrentlyActive) {
+
+                View itemView = viewHolder.itemView;
+
+                if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
+                    android.graphics.Paint paint = new android.graphics.Paint();
+                    paint.setColor(android.graphics.Color.parseColor("#D32F2F"));
+
+                    android.graphics.RectF background;
+                    if (dX > 0) {
+                        background = new android.graphics.RectF(
+                                itemView.getLeft(), itemView.getTop(),
+                                itemView.getLeft() + dX, itemView.getBottom());
+                    } else {
+                        background = new android.graphics.RectF(
+                                itemView.getRight() + dX, itemView.getTop(),
+                                itemView.getRight(), itemView.getBottom());
+                    }
+                    c.drawRect(background, paint);
+                }
+
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+            }
+
+            @Override
+            public void clearView(@NonNull RecyclerView recyclerView,
+                                  @NonNull RecyclerView.ViewHolder viewHolder) {
+                super.clearView(recyclerView, viewHolder);
+                viewHolder.itemView.setTranslationX(0f);
+                viewHolder.itemView.setAlpha(1f);
+            }
+        };
+
+        new ItemTouchHelper(swipeCallback).attachToRecyclerView(rvAlarm);
 
         btnAdd.setOnClickListener(v -> showAddAlarmDialog());
         btnMenu.setOnClickListener(v ->
@@ -97,7 +144,28 @@ public class AlarmFragment extends Fragment {
 
         return view;
     }
+    private void confirmAndDelete(int position) {
+        if (position < 0 || position >= alarmList.size()) return;
+        Alarmitem item = alarmList.get(position);
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Delete alarm")
+                .setMessage("Delete " + item.getTime() + "?")
+                .setPositiveButton("Delete", (d, w) -> deleteAlarm(position))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+    private void deleteAlarm(int position) {
+        if (position < 0 || position >= alarmList.size()) return;
+        Alarmitem item = alarmList.get(position);
 
+        AlarmScheduler.cancel(requireContext(), item.getRequestCode());
+        alarmList.remove(position);
+        alarmAdapter.notifyItemRemoved(position);
+        alarmAdapter.notifyItemRangeChanged(position, alarmList.size());
+
+        Toast.makeText(requireContext(), "Alarm deleted", Toast.LENGTH_SHORT).show();
+        saveAlarms();
+    }
     private void loadAlarmsFromStorage() {
         alarmList = AlarmStorage.loadAlarms(requireContext());
 
@@ -130,7 +198,6 @@ public class AlarmFragment extends Fragment {
             AlarmScheduler.schedule(requireContext(), item, item.getRequestCode());
         }
     }
-
     private void showAddAlarmDialog() {
         java.util.Calendar now = java.util.Calendar.getInstance();
         int currentHour = now.get(java.util.Calendar.HOUR_OF_DAY);
@@ -150,7 +217,6 @@ public class AlarmFragment extends Fragment {
         timePickerDialog.setTitle("Select Alarm Time");
         timePickerDialog.show();
     }
-
     private void showDaySelectionDialog(String time) {
         String[] dayOptions = {"Weekdays (Mon-Fri)", "Weekends (Sat-Sun)", "Every day", "One-time alarm"};
 
@@ -159,19 +225,19 @@ public class AlarmFragment extends Fragment {
                 .setItems(dayOptions, (dialog, which) -> {
                     Alarmitem newAlarm;
                     switch (which) {
-                        case 0: // Weekdays
+                        case 0:
                             newAlarm = new Alarmitem(time,
                                     new boolean[]{true, true, true, true, true, false, false}, true);
                             break;
-                        case 1: // Weekends
+                        case 1:
                             newAlarm = new Alarmitem(time,
                                     new boolean[]{false, false, false, false, false, true, true}, true);
                             break;
-                        case 2: // Every day
+                        case 2:
                             newAlarm = new Alarmitem(time,
                                     new boolean[]{true, true, true, true, true, true, true}, true);
                             break;
-                        case 3: // One-time
+                        case 3:
                         default:
                             newAlarm = new Alarmitem(time, "Today", true);
                             break;

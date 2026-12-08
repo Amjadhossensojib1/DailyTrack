@@ -6,7 +6,7 @@ import android.os.Handler;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.amjad.dailytrack.DashboardActivity.DashboardActivity;
+import com.amjad.dailytrack.ui.DashboardActivity.DashboardActivity;
 import com.amjad.dailytrack.R;
 
 public class LuancherActivity extends AppCompatActivity {

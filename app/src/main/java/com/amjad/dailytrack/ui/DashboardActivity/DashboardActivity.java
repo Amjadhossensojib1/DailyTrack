@@ -1,4 +1,4 @@
-package com.amjad.dailytrack.DashboardActivity;
+package com.amjad.dailytrack.ui.DashboardActivity;
 
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.amjad.dailytrack.R;
+import com.amjad.dailytrack.ui.taskFragment.TasksFragment;
 import com.amjad.dailytrack.ui.alarmFragment.AlarmFragment;
 import com.amjad.dailytrack.ui.homeFragment.HomeFragment;
 import com.amjad.dailytrack.ui.timeFragment.TimerFragment;
@@ -31,8 +32,8 @@ public class DashboardActivity extends AppCompatActivity implements BottomNaviga
         bottomNavigationView.setSelectedItemId(R.id.home);
 
     }
-
     HomeFragment homeFragment = new HomeFragment();
+    TasksFragment tasksFragment = new TasksFragment();
     AlarmFragment alarmFragment = new AlarmFragment();
     TimerFragment timerFragment = new TimerFragment();
 
@@ -42,6 +43,9 @@ public class DashboardActivity extends AppCompatActivity implements BottomNaviga
 
         if (id == R.id.home){
             loadFragment(homeFragment);
+            return true;
+        }else if (id == R.id.tasks){
+            loadFragment(tasksFragment);
             return true;
         }else if (id == R.id.alarm){
             loadFragment(alarmFragment);

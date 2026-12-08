@@ -15,12 +15,10 @@
         app:layout_constraintBottom_toTopOf="@id/controlGroup"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
         <com.amjad.dailytrack.ui.timeFragment.CircularTimerView
             android:id="@+id/circularTimer"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-
         <TextView
             android:id="@+id/tvCountdown"
             android:layout_width="wrap_content"
@@ -30,7 +28,6 @@
             android:textColor="#5B6472"
             android:textSize="34sp"
             android:fontFamily="sans-serif-light" />
-
     </FrameLayout>
 
     <LinearLayout
@@ -44,7 +41,6 @@
         app:layout_constraintBottom_toTopOf="@id/controlGroup"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
         <NumberPicker
             android:id="@+id/pickerHour"
             android:layout_width="70dp"
@@ -57,7 +53,6 @@
             android:id="@+id/pickerSecond"
             android:layout_width="70dp"
             android:layout_height="150dp" />
-
     </LinearLayout>
 
     <LinearLayout
@@ -70,7 +65,6 @@
         android:paddingBottom="28dp"
         android:layout_marginTop="24dp"
         app:layout_constraintBottom_toBottomOf="parent">
-
         <Button
             android:id="@+id/btnReset"
             android:layout_width="0dp"
@@ -81,7 +75,6 @@
             android:textColor="#5B6472"
             android:textAllCaps="false"
             android:backgroundTint="@color/button_color2" />
-
         <Button
             android:id="@+id/btnStartPause"
             android:layout_width="0dp"
@@ -92,7 +85,6 @@
             android:textColor="#FFFFFF"
             android:textAllCaps="false"
             android:backgroundTint="@color/button_color1" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

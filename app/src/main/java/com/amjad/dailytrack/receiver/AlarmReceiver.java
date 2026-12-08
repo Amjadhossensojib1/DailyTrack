@@ -53,14 +53,12 @@ public class AlarmReceiver extends BroadcastReceiver {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("⏰ Alarm")
-                .setContentText(alarmTime + " - Time to wake up!")
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setAutoCancel(true)
                 .setOngoing(true)
                 .setSound(alarmSound)
-                .setFullScreenIntent(fullScreenPendingIntent, true)   // <-- MAIN FIX
+                .setFullScreenIntent(fullScreenPendingIntent, true)
                 .setContentIntent(fullScreenPendingIntent);
 
         NotificationManager manager =
@@ -78,7 +76,6 @@ public class AlarmReceiver extends BroadcastReceiver {
 
         wakeLock.release();
     }
-
     private boolean hasNotificationPermission(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             return true;
@@ -86,7 +83,6 @@ public class AlarmReceiver extends BroadcastReceiver {
         return ContextCompat.checkSelfPermission(context,
                 Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
-
     private void createNotificationChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(

@@ -20,36 +20,35 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DailyTrack"
         tools:targetApi="33">
-
         <activity
-            android:name=".DashboardActivity.DashboardActivity"
+            android:name=".ui.DashboardActivity.DashboardActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".ui.analytics.AnalyticsActivity"
+            android:exported="false"/>
         <activity
             android:name=".ui.luancherActivity.LuancherActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".ui.mainActivity.MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.alarmringAcitivity.AlarmRingActivity"
+            android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleInstance"
-            android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true" />
 
         <receiver
             android:name=".receiver.AlarmReceiver"
             android:exported="false" />
-
         <receiver
             android:name=".receiver.BootReceiver"
             android:exported="true">
@@ -57,7 +56,6 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-
     </application>
 
 </manifest>

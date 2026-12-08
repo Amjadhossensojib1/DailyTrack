@@ -73,7 +73,6 @@ public class AlarmRingActivity extends AppCompatActivity {
             e.printStackTrace();
         }
     }
-
     private void startVibration() {
         vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         long[] pattern = {0, 500, 500};
@@ -83,7 +82,6 @@ public class AlarmRingActivity extends AppCompatActivity {
             vibrator.vibrate(pattern, 0);
         }
     }
-
     private void snoozeAndFinish() {
         stopSoundAndVibration();
 
@@ -123,7 +121,6 @@ public class AlarmRingActivity extends AppCompatActivity {
         stopSoundAndVibration();
         finish();
     }
-
     @Override
     protected void onDestroy() {
         super.onDestroy();

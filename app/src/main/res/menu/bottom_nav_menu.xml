@@ -5,6 +5,10 @@
         android:title="Home"
         android:icon="@drawable/ic_home"/>
     <item
+        android:id="@+id/tasks"
+        android:title="Tasks"
+        android:icon="@drawable/ic_tasks"/>
+    <item
         android:id="@+id/alarm"
         android:title="Alarm"
         android:icon="@drawable/ic_alarm"/>
